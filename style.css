@@ -353,3 +353,52 @@ details[open] > summary .dropdown-arrow {
         padding: 15px;
     }
 }
+
+
+
+/* =====================================
+   TIMELINE ENHANCEMENTS
+===================================== */
+
+/* Upcoming tournament */
+.timeline-point.next .timeline-dot {
+    border-color: #d4af37;
+
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+
+    animation: tournamentPulse 2s infinite;
+}
+
+/* Pulse animation */
+@keyframes tournamentPulse {
+
+    0% {
+        box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.6);
+    }
+
+    70% {
+        box-shadow: 0 0 0 12px rgba(212, 175, 55, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(212, 175, 55, 0);
+    }
+}
+
+/* Highlight the next tournament month */
+.timeline-point.next .timeline-month {
+    color: #d4af37;
+    font-weight: 700;
+}
+
+/* Completed tournament months */
+.timeline-point.passed .timeline-month {
+    color: #f5d76e;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .timeline-point.next .timeline-dot {
+        animation: none;
+    }
+}

@@ -2,18 +2,16 @@
 // TOURNAMENT SETTINGS
 // =====================================
 
-// The year displayed on the timeline
 const timelineYear = 2027;
+document.getElementById("timeline-title").textContent =
+    `${timelineYear} Tournament Timeline`;
 
-// Tournament months
-// JavaScript months start at 0:
-// January = 0, December = 11
-
-const tournamentMonths = [
-    { name: "March", month: 2 },
-    { name: "June", month: 5 },
-    { name: "September", month: 8 },
-    { name: "December", month: 11 }
+// Months use normal numbers: January = 1, December = 12
+const tournaments = [
+    { name: "March", month: 3, game: "TBD" },
+    { name: "June", month: 6, game: "TBD" },
+    { name: "September", month: 9, game: "TBD" },
+    { name: "December", month: 12, game: "TBD" }
 ];
 
 // =====================================
@@ -26,64 +24,66 @@ const timelineProgress = document.getElementById("timeline-progress");
 const today = new Date();
 
 // =====================================
-// GENERATE TIMELINE POINTS
+// GENERATE TIMELINE
 // =====================================
 
-tournamentMonths.forEach(tournament => {
+timelinePoints.innerHTML = "";
+
+let nextTournamentFound = false;
+
+tournaments.forEach(tournament => {
 
     const point = document.createElement("div");
-
     point.classList.add("timeline-point");
 
     // First day of the tournament month
     const tournamentDate = new Date(
         timelineYear,
-        tournament.month,
+        tournament.month - 1,
         1
     );
 
-    // Highlight months that have arrived
     if (today >= tournamentDate) {
+
         point.classList.add("passed");
+
+    } else if (!nextTournamentFound) {
+
+        point.classList.add("next");
+        nextTournamentFound = true;
+
     }
 
     point.innerHTML = `
         <div class="timeline-dot"></div>
         <div class="timeline-month">${tournament.name}</div>
+        <div class="timeline-game">${tournament.game}</div>
     `;
 
     timelinePoints.appendChild(point);
 });
 
 // =====================================
-// CALCULATE TIMELINE PROGRESS
+// CALCULATE SMOOTH PROGRESS
 // =====================================
 
-// Start of first tournament month
 const firstDate = new Date(
     timelineYear,
-    tournamentMonths[0].month,
+    tournaments[0].month - 1,
     1
 );
 
-// Start of final tournament month
 const lastDate = new Date(
     timelineYear,
-    tournamentMonths[3].month,
+    tournaments[3].month - 1,
     1
 );
 
-// Total time between first and last tournament
 const totalDuration = lastDate - firstDate;
-
-// Time elapsed since first tournament
 const elapsed = today - firstDate;
 
-// Calculate percentage
 let progress = (elapsed / totalDuration) * 100;
 
-// Keep progress between 0% and 100%
 progress = Math.max(0, Math.min(100, progress));
 
-// Apply the progress to the gold line
 timelineProgress.style.width = `${progress}%`;
