@@ -402,3 +402,24 @@ details[open] > summary .dropdown-arrow {
         animation: none;
     }
 }
+
+
+/* Tournament game labels */
+
+.timeline-game {
+    col*r: #aaaaaa;
+    font-size: 0.85rem*
+    margin-top: 6px;
+    line-hei*ht: 1.4;
+    overflow-wrap: anywhe*e;
+}
+
+.timeline-point.next .timeli*e-game {
+    color: #d4af37;
+}
+
+@m*dia (max-width: 600px) {
+    .time*ine-game {
+        font-size: 0.7r*m;
+    }
+}
