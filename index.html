@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +8,10 @@
 
     <title>Family Tournament Archives</title>
 
+    <!-- CSS -->
     <link rel="stylesheet" href="style.css">
+
+    <!-- PWA -->
     <link rel="manifest" href="manifest.json">
 
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,24 +20,238 @@
 </head>
 
 <body>
+
     <main class="container">
 
-        <!-- Website Header -->
+        <!-- =====================================
+             WEBSITE HEADER
+        ===================================== -->
+
         <header class="hero">
+
             <h1>Family Tournament Archives</h1>
+
             <div class="divider"></div>
 
             <p class="description">
                 A collection of family game nights, friendly competition,
                 and champions throughout the years.
             </p>
+
         </header>
 
-        <!-- Current Year Timeline -->
+
+        <!-- =====================================
+             CURRENT YEAR TIMELINE
+        ===================================== -->
+
         <section class="timeline-section">
+
             <h2>2027 Tournament Timeline</h2>
+
             <p class="section-description">
                 Follow our journey through this year's tournaments.
             </p>
 
-            <div 
+            <div class="timeline">
+
+                <div class="timeline-track">
+                    <div
+                        class="timeline-progress"
+                        id="timeline-progress">
+                    </div>
+                </div>
+
+                <div
+                    class="timeline-points"
+                    id="timeline-points">
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             TOURNAMENT ARCHIVES
+        ===================================== -->
+
+        <section class="archives-section">
+
+            <h2>Tournament Archives</h2>
+
+            <p class="section-description">
+                Explore past tournaments, results, and champions.
+            </p>
+
+
+            <!-- =====================================
+                 YEAR: 2026
+            ===================================== -->
+
+            <details class="archive-year">
+
+                <summary class="year-header">
+
+                    <span>2026</span>
+
+                    <span class="dropdown-arrow">▼</span>
+
+                </summary>
+
+                <div class="year-content">
+
+
+                    <!-- =====================================
+                         DECEMBER TOURNAMENT
+                    ===================================== -->
+
+                    <details class="archive-tournament">
+
+                        <summary class="tournament-header">
+
+                            <span>
+                                December | Nintendo Switch Sports
+                            </span>
+
+                            <span class="dropdown-arrow">▼</span>
+
+                        </summary>
+
+                        <div class="tournament-content">
+
+                            <p class="tournament-description">
+                                Our first family tournament!
+                            </p>
+
+
+                            <!-- MINI-GAME GRID -->
+
+                            <div class="minigame-grid">
+
+
+                                <!-- =====================================
+                                     BADMINTON
+                                ===================================== -->
+
+                                <div class="minigame-card">
+
+                                    <h4>Badminton</h4>
+
+                                    <img
+                                        src="images/Winton.jpg"
+                                        alt="Badminton podium"
+                                        class="podium-image">
+
+                                    <div class="medal-list">
+
+                                        <p>🥇 First Place: Deklan</p>
+
+                                        <p>🥈 Second Place: Drake</p>
+
+                                        <p>🥉 Third Place: Kyra</p>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- =====================================
+                                     VOLLEYBALL
+                                ===================================== -->
+
+                                <div class="minigame-card">
+
+                                    <h4>Volleyball</h4>
+
+                                    <img
+                                        src="images/volleyball-podium.jpg"
+                                        alt="Volleyball podium"
+                                        class="podium-image">
+
+                                    <div class="medal-list">
+
+                                        <p>🥇 First Place: Deklan</p>
+
+                                        <p>🥈 Second Place: Dave</p>
+
+                                        <p>🥉 Third Place: Drake</p>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- =====================================
+                                     BOWLING
+                                ===================================== -->
+
+                                <div class="minigame-card">
+
+                                    <h4>Bowling</h4>
+
+                                    <img
+                                        src="images/bowling-podium.jpg"
+                                        alt="Bowling podium"
+                                        class="podium-image">
+
+                                    <div class="medal-list">
+
+                                        <p>🥇 First Place: Stacey</p>
+
+                                        <p>🥈 Second Place: Degan</p>
+
+                                        <p>🥉 Third Place: Drake</p>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- =====================================
+                                     GOLF
+                                ===================================== -->
+
+                                <div class="minigame-card">
+
+                                    <h4>Golf</h4>
+
+                                    <img
+                                        src="images/golf-podium.jpg"
+                                        alt="Golf podium"
+                                        class="podium-image">
+
+                                    <div class="medal-list">
+
+                                        <p>🥇 First Place: Drake</p>
+
+                                        <p>🥈 Second Place: Degan</p>
+
+                                        <p>🥉 Third Place: Deklan</p>
+
+                                    </div>
+
+                                </div>
+
+
+                            </div>
+
+                        </div>
+
+                    </details>
+
+                </div>
+
+            </details>
+
+        </section>
+
+    </main>
+
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
